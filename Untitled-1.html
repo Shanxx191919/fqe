@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Letter</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: #f9f0ff;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .open-text {
+      font-size: 26px;
+      font-weight: bold;
+      color: #6a0dad;
+      margin-bottom: 20px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 720px;
+      height: 500px;
+      cursor: pointer;
+    }
+
+    .envelope {
+      width: 100%;
+      height: 100%;
+      background: rgb(176, 61, 230);
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    /* Envelope flap */
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #9133e9;
+      clip-path: polygon(0 0, 50% 50%, 100% 0);
+      transition: transform 1s;
+      transform-origin: top;
+      z-index: 2;
+    }
+
+    /* Hearts */
+    .hearts {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .heart {
+      width: 32px;
+      height: 28px;
+      background: white;
+      position: relative;
+      transform: rotate(-45deg);
+      opacity: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      width: 32px;
+      height: 32px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    .heart::before { top: -16px; left: 0; }
+    .heart::after { top: 0; left: 16px; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+      100% { transform: translateY(-150px) rotate(-45deg); opacity: 0; }
+    }
+
+    /* Letter */
+    .letter {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      opacity: 0;
+      transition: top 1s ease, opacity 1s ease;
+      text-align: left;
+      line-height: 1.6;
+      background: repeating-linear-gradient(45deg, #fff, #fff 12px, #f7f7f7 12px, #f7f7f7 24px);
+      z-index: 3;
+    }
+
+    .letter p {
+      font-size: 16px;
+      color: #4b0082;
+      margin: 0;
+      word-wrap: break-word;
+    }
+
+    /* Open animations */
+    .open .envelope::before {
+      transform: rotateX(180deg);
+    }
+
+    .open .hearts {
+      opacity: 1;
+    }
+
+    .open .hearts .heart {
+      animation: float 3s ease forwards;
+    }
+
+    /* Stagger effect for multiple hearts */
+    .open .hearts .heart:nth-child(1) { animation-delay: 0.4s; }
+    .open .hearts .heart:nth-child(2) { animation-delay: 0.6s; }
+    .open .hearts .heart:nth-child(3) { animation-delay: 0.8s; }
+    .open .hearts .heart:nth-child(4) { animation-delay: 1.0s; }
+    .open .hearts .heart:nth-child(5) { animation-delay: 1.2s; }
+    .open .hearts .heart:nth-child(6) { animation-delay: 1.4s; }
+    .open .hearts .heart:nth-child(7) { animation-delay: 1.6s; }
+    .open .hearts .heart:nth-child(8) { animation-delay: 1.8s; }
+
+    .open .letter {
+      top: -280px;
+      opacity: 1;
+      transition-delay: 1s; /* show after flap & hearts */
+    }
+  </style>
+</head>
+<body>
+  <div class="open-text">Open me 💜</div>
+  <div class="envelope-container" id="envelopeBox">
+    <div class="envelope"></div>
+
+    <div class="hearts">
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+      <div class="heart"></div>
+    </div>
+
+    <div class="letter">
+      <p>
+        My Dearest MC,<br><br>
+        Sa puso ko, I truly want us to be with each other
+        no matter how difficult it gets. No matter how many
+        storms we have to go through, how many misunderstandings
+        man maranasan natin, I still believe in us. I believe that
+        the love we share is worth every fight, every tear, every
+        silent moments between us. Malayo na narating natin, and deep
+        down I still see a future where it's you and me, growing together,
+        learning and holding each other together. Mahal na Mahal pa rin
+        kita, and I really mean this.<br><br>
+        With all my heart,<br>
+        Shan 💜
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const envelopeBox = document.getElementById('envelopeBox');
+    envelopeBox.addEventListener('click', () => {
+      envelopeBox.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
